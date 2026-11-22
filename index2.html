@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My AI Video Generator</title>
+<style>
+body {
+  background: #101426;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+.box {
+  background: #202b45;
+  padding: 20px;
+  border-radius: 18px;
+  max-width: 500px;
+  margin: auto;
+}
+textarea {
+  width: 95%;
+  height: 120px;
+  border-radius: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+button {
+  background: #6c5ce7;
+  color: white;
+  border: 0;
+  padding: 14px 25px;
+  border-radius: 10px;
+  margin: 15px;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>AI VIDEO GENERATOR</h2>
+<p>Матндан видео яратиш</p>
+<textarea id="idea" placeholder="Видео учун ғоянгизни ёзинг..."></textarea>
+<br>
+<button onclick="makeVideo()">Видео яратиш</button>
+<p id="result">Бизнинг AI дастуримиз</p>
+</div>
+<script>
+function makeVideo() {
+  let idea = document.getElementById("idea").value.trim();
+  let result = document.getElementById("result");
+  if (!idea) {
+    result.innerText = "Аввал видео ғоясини ёзинг!";
+  } else {
+    result.innerText = "Ғоя қабул қилинди: " + idea +
+    ". Видео яратиш тизими ҳали уланмаган.";
+  }
+}
+</script>
+</body>
+</html>
