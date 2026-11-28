@@ -1,1 +1,105 @@
 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jenis AI Video</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #101426;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.container {
+  max-width: 500px;
+  margin: auto;
+}
+h1 {
+  text-align: center;
+  color: #55d6ff;
+}
+p { color: #c5c9d8; }
+textarea, select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid #46516d;
+  background: #202943;
+  color: white;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 10px;
+  background: #168cff;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+}
+#result {
+  margin-top: 20px;
+  padding: 15px;
+  background: #202943;
+  border-radius: 10px;
+  white-space: pre-wrap;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎬 Jenis AI Video</h1>
+<p>Сунъий интеллект ёрдамида видео яратиш</p>
+
+<h3>Видео ғоясини ёзинг:</h3>
+<textarea id="prompt" rows="5"
+placeholder="Масалан: Сариқ мушук ва сичқоннинг кулгили саргузаштлари..."></textarea>
+
+<h3>Видео формати:</h3>
+<select id="format">
+<option value="9:16">9:16 — YouTube Shorts</option>
+<option value="16:9">16:9 — YouTube</option>
+</select>
+
+<h3>Видео давомийлиги:</h3>
+<select id="duration">
+<option>5 секунд</option>
+<option>10 секунд</option>
+<option>15 секунд</option>
+</select>
+
+<button onclick="generate()">🎥 Видео яратиш</button>
+
+<div id="result">
+Ҳали видео яратилмаган.
+</div>
+</div>
+
+<script>
+function generate() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const format = document.getElementById("format").value;
+  const duration = document.getElementById("duration").value;
+  const result = document.getElementById("result");
+
+  if (!prompt) {
+    result.textContent = "Аввал видео ғоясини ёзинг!";
+    return;
+  }
+
+  result.textContent =
+    "Ғоя қабул қилинди!\n\n" +
+    "Ғоя: " + prompt +
+    "\nФормат: " + format +
+    "\nДавомийлиги: " + duration +
+    "\n\nВидео яратиш хизмати ҳали уланмаган.";
+}
+</script>
+</body>
+</html>
