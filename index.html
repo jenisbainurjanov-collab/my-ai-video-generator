@@ -2,29 +2,86 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jenis AI Video</title>
 <style>
-body{margin:0;background:#101827;color:white;font-family:Arial;padding:20px}
-h1{color:#48d9c5;text-align:center}
+body{margin:0;padding:20px;background:#101827;color:white;font-family:Arial}
+h1{text-align:center;color:#48d9c5}
 .box{background:#1e293b;padding:18px;border-radius:15px;margin-top:20px}
-textarea{width:100%;height:120px;border:0;border-radius:10px;padding:10px;box-sizing:border-box;font-size:16px}
+textarea,select{width:100%;box-sizing:border-box;padding:12px;margin:8px 0;border:0;border-radius:9px;font-size:16px}
+textarea{height:120px}
 button{width:100%;padding:15px;background:#16b8a6;color:white;border:0;border-radius:10px;font-size:17px;margin-top:12px}
-#result{margin-top:15px;color:#48d9c5}
+#result{margin-top:15px;overflow-wrap:anywhere}
+video{width:100%;margin-top:15px;border-radius:10px}
 </style>
 </head>
 <body>
 <h1>Jenis AI Video</h1>
 <div class="box">
 <h3>Видео ғоясини ёзинг</h3>
-<textarea id="prompt" placeholder="Масалан: Сариқ мушук ва сичқоннинг кулгили саргузашти"></textarea>
-<button onclick="makeVideo()">Видео яратиш</button>
+<textarea id="prompt" placeholder="Видео ғоясини ёзинг"></textarea>
+<label>Видео ўлчами:</label>
+<select id="ratio">
+<option value="9:16">9:16 — Shorts</option>
+<option value="16:9">16:9 — YouTube</option>
+<option value="1:1">1:1 — квадрат</option>
+</select>
+<label>Давомийлиги:</label>
+<select id="seconds">
+<option value="4">4 сония</option>
+<option value="5" selected>5 сония</option>
+<option value="6">6 сония</option>
+<option value="8">8 сония</option>
+<option value="10">10 сония</option>
+<option value="12">12 сония</option>
+</select>
+<button id="create" onclick="makeVideo()">Видео яратиш</button>
 <div id="result"></div>
+<div id="video"></div>
 </div>
 <script>
-function makeVideo(){
-let p=document.getElementById('prompt').value.trim();
-document.getElementById('result').innerText=p ? 'Ғоя қабул қилинди! Видео яратиш хизмати ҳали уланмаган.' : 'Аввал видео ғоясини ёзинг.';
+const SERVER="https://jenis-ai-video.onrender.com";
+async function makeVideo(){
+const prompt=document.getElementById("prompt").value.trim();
+const result=document.getElementById("result");
+const video=document.getElementById("video");
+const btn=document.getElementById("create");
+if(!prompt){result.innerText="Аввал видео ғоясини ёзинг.";return;}
+btn.disabled=true;
+result.innerText="Видео яратиш бошланмоқда...";
+video.innerHTML="";
+try{
+const response=await fetch(SERVER+"/api/generate",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+prompt:prompt,
+ratio:document.getElementById("ratio").value,
+seconds:document.getElementById("seconds").value
+})
+});
+const data=await response.json();
+if(!response.ok)throw new Error(data.error||"Сўровда хатолик");
+const id=data.video_id;
+if(!id)throw new Error("Видео ID олинмади");
+result.innerText="Видео тайёрланмоқда...";
+for(let i=0;i<60;i++){
+await new Promise(r=>setTimeout(r,10000));
+const check=await fetch(SERVER+"/api/status?video_id="+encodeURIComponent(id));
+const state=await check.json();
+if(!check.ok)throw new Error(state.error||"Текширишда хатолик");
+if(state.url){
+result.innerText="Видео тайёр!";
+video.innerHTML='<video controls playsinline src="'+state.url+'"></video>';
+return;
+}
+if(["failed","error"].includes(String(state.status).toLowerCase()))
+throw new Error(state.error||"Видео яратишда хатолик");
+}
+result.innerText="Видео ҳали тайёр эмас. Кейинроқ текширинг.";
+}catch(e){
+result.innerText="Хатолик: "+e.message;
+}finally{btn.disabled=false;}
 }
 </script>
 </body>
